@@ -596,7 +596,37 @@
         #auth-retry.visible {
             display: block
         }
-    </style>
+
+    /* ===== SCROLL LATERAL AMARILLO ===== */
+
+#scroll-lateral{
+    position:fixed;
+    top:60px;
+    right:4px;
+    bottom:12px;
+    width:18px;
+    background:rgba(63,62,62,0.12);
+    border-radius:12px;
+    z-index:50;
+    touch-action:none;
+}
+
+#scroll-lateral-thumb{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:80px;
+    background:#FFDE21;
+    border-radius:12px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.20);
+    cursor:grab;
+}
+
+#scroll-lateral-thumb:active{
+    cursor:grabbing;
+}    
+</style>
 </head>
 
 <body>
