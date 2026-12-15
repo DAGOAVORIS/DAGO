@@ -337,4 +337,1610 @@ text-transform:uppercase;letter-spacing:.08em;font-weight:500;
 .update-date{
 margin:12px 16px;
 height:36px;
-background:#3f3
+background:#3f3e3e;
+border-radius:999px;
+padding:0 14px;
+display:flex;
+align-items:center;
+font-weight:700;
+box-shadow:0 4px 12px rgba(0,0,0,.08);
+}
+
+.update-date qlik-embed{
+width:100%;
+height:100%;
+display:block;
+}
+
+.obj-card{
+background:var(--white);
+border-radius:14px;
+border:1px solid var(--line);
+position:relative;
+margin:0 16px 16px;
+padding:6px;
+}
+
+.obj-card.plain{
+background:#FFFFFF;
+border:1px solid #E9ECEF;
+border-radius:16px;
+padding:12px;
+box-shadow:var(--shadow);
+margin:0 12px 16px;
+}
+
+.obj-card.half{
+width:calc(50% - 22px);
+display:inline-block;
+vertical-align:top;
+}
+
+.obj-card.full-tall{
+margin:0 16px 16px;
+height:50vh;
+min-height:420px;
+}
+
+.obj-card.full-tall.plain{padding:6px 10px;}
+.obj-card.full-tall .obj-mount{overflow:auto;}
+
+.obj-card.split-wrap{
+white-space:nowrap;margin:0 16px 16px;padding:0;
+background:none;border:none;
+}
+
+.obj-mount{
+width:100%;height:100%;min-height:190px;
+border-radius:10px;overflow:hidden;
+}
+
+.kpi-card .obj-mount{min-height:138px;}
+.obj-card.half .obj-mount{min-height:260px;}
+.obj-card.full-tall .obj-mount{min-height:100%;height:100%;}
+
+/* ---------- Filter drawer ---------- */
+
+.filter-scrim{
+position:fixed;inset:0;background:rgba(10,16,20,0.45);
+opacity:0;pointer-events:none;transition:opacity .25s ease;z-index:80;
+}
+
+.filter-scrim.open{opacity:1;pointer-events:auto;}
+
+.filter-drawer{
+position:fixed;top:0;right:0;bottom:0;
+width:84%;max-width:340px;
+background:#fff;z-index:95;
+transform:translateX(100%);
+transition:transform .3s cubic-bezier(.4,0,.2,1);
+display:flex;flex-direction:column;
+padding:calc(18px + var(--safe-t)) 16px 20px;
+}
+
+.filter-drawer.open{transform:translateX(0);}
+
+.filter-drawer-head{
+display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;
+}
+
+.filter-drawer-head h3{margin:0;font-size:18px;font-weight:500;}
+.filter-mount-wrap{flex:1;overflow-y:auto;border-radius:10px;min-height:200px;}
+.clear-filters-mount{margin-top:14px;height:52px;border-radius:10px;overflow:hidden;}
+
+/* ---------- Placeholder tabs ---------- */
+
+.placeholder-page{
+min-height:70vh;display:flex;align-items:center;justify-content:center;
+flex-direction:column;gap:10px;text-align:center;padding:40px 24px;background:var(--cream);
+}
+
+.placeholder-page .badge{
+width:52px;height:52px;border-radius:50%;background:var(--gold);
+display:flex;align-items:center;justify-content:center;margin-bottom:6px;
+}
+
+.placeholder-page h2{margin:0;font-size:22px;font-weight:500;}
+.placeholder-page p{margin:0;color:var(--muted);font-size:14px;max-width:280px;}
+
+@media (min-width:561px){
+#app{border-left:1px solid var(--line);border-right:1px solid var(--line);}
+}
+
+@media (orientation:landscape){
+#app{max-width:min(1100px,100%);}
+}
+
+/* ---------- Loading Qlik ---------- */
+
+.obj-mount,.update-date{position:relative;}
+
+.qlik-loading{
+position:absolute;
+inset:0;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+gap:12px;
+background:rgba(255,255,255,0.95);
+z-index:10;
+transition:opacity .3s ease;
+}
+
+.qlik-loading.hidden{
+opacity:0;
+pointer-events:none;
+}
+
+.qlik-spinner{
+width:34px;
+height:34px;
+border:3px solid rgba(0,0,0,.12);
+border-top-color:var(--gold);
+border-radius:50%;
+animation:spin 1s linear infinite;
+}
+
+.qlik-loading span{
+font-size:14px;
+color:var(--muted);
+font-weight:500;
+}
+
+@keyframes spin{
+to{transform:rotate(360deg);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ============ AUTENTICACIÓN ============ -->
+
+<div id="auth-loading">
+    <div class="qlik-spinner"></div>
+    <span id="auth-message">Comprobando sesión de Qlik...</span>
+    <div id="auth-bootstrap"></div>
+    <div id="auth-error" role="alert"></div>
+    <button id="auth-retry" type="button">Reintentar</button>
+</div>
+
+<div id="app">
+
+<!-- ============ DRAWER NAV ============ -->
+
+<div class="drawer-scrim" id="drawerScrim"></div>
+
+<aside class="drawer" id="drawer">
+
+<button class="drawer-close icon-btn" id="drawerClose" aria-label="Cerrar menú">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M6 6l12 12M18 6L6 18"/>
+</svg>
+</button>
+
+<div id="userWelcome" class="user-welcome">
+<span class="saludo">Bienvenido</span>
+<span class="nombre"></span>
+</div>
+
+<nav>
+<button data-goto="home">Intro</button>
+<button data-goto="Hoja1">Venta+Cartera <br>(TA-Digital-Geotravel)</button>
+<button data-goto="Hoja2">ABC Proveedores <br>(TA-Digital-Geotravel)</button>
+<button data-goto="Hoja3">Ctool <br>(TA-Digital-Geotravel)</button>
+<button data-goto="Hoja4">RRHH</button>
+<button data-goto="Hoja5">Jira</button>
+<button data-goto="Hoja6">Imserso TO</button>
+<button data-goto="Hoja7">Imserso TA</button>
+<button data-goto="Hoja8">Welcometickets</button>
+</nav>
+
+<div class="drawer-foot">Avoris · Data Governance</div>
+</aside>
+
+<!-- ============ FILTER DRAWER ============ -->
+
+<div class="filter-scrim" id="filterScrim"></div>
+
+<aside class="filter-drawer" id="filterDrawer">
+<div class="filter-drawer-head">
+<h3>Filtros</h3>
+<button class="icon-btn" id="filterClose" aria-label="Cerrar filtros">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M6 6l12 12M18 6L6 18"/>
+</svg>
+</button>
+</div>
+
+<div class="filter-mount-wrap" id="filterMountWrap"></div>
+<div class="clear-filters-mount" id="clearFiltersMount"></div>
+</aside>
+
+<!-- ============ PAGE: HOME ============ -->
+
+<section class="page active" id="page-home">
+
+<header class="app-header">
+<div class="header-side">
+<button class="icon-btn" data-open-drawer aria-label="Menú">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M4 6h16M4 12h16M4 18h16"/>
+</svg>
+</button>
+</div>
+
+<img class="header-logo" src="https://dagoavoris.github.io/DAGO/img/logo.svg" alt="Avoris" />
+
+<div class="header-side">
+<button class="icon-btn" data-goto="Hoja1" aria-label="Siguiente">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M9 6l6 6-6 6"/>
+</svg>
+</button>
+</div>
+</header>
+
+<div class="hero">
+<video autoplay muted loop playsinline>
+<source src="https://d1pnk0oci680mj.cloudfront.net/uploads/video_avoris_a695b53c38.mp4" type="video/mp4">
+</video>
+
+<div class="hero-content">
+<p class="hero-kicker">Informes Qlik</p>
+<h1 class="hero-title serif">Versión Movil</h1>
+</div>
+</div>
+
+<article class="home-article">
+
+<img class="home-feature-img"
+src="https://dagoavoris.github.io/DAGO/img/new_datagovernance.png"
+alt="" />
+
+<div class="byline">
+<span class="dot"></span>
+<span>Desarrollado por: &nbsp;ruben.afonso@avoristravel.com &nbsp; ma.garciagil@avoristravel.com</span>
+</div>
+
+<hr class="hr-thin" />
+
+<h2 class="serif">La información clave, al instante y centralizada</h2>
+
+<p>Esta aplicación nace como una solución a las necesidades profesionales de disponer de datos de forma dinámica y centralizada. Está diseñada bajo los principios de Data Governance, unificando el seguimiento de los indicadores más relevantes y contribuyendo a una toma de decisiones más ágil y eficiente.</p>
+
+</article>
+</section>
+
+<!-- ============ PAGE: Hoja1 ============ -->
+
+<section class="page" id="page-Hoja1">
+
+<header class="app-header">
+<div class="header-side">
+<button class="icon-btn" data-open-drawer aria-label="Menú">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M4 6h16M4 12h16M4 18h16"/>
+</svg>
+</button>
+</div>
+
+<img class="header-logo" src="https://dagoavoris.github.io/DAGO/img/logo.svg" alt="Avoris" />
+
+<div class="header-side">
+<button class="icon-btn" data-goto="home" aria-label="Anterior">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M15 6l-6 6 6 6"/>
+</svg>
+</button>
+
+<button class="icon-btn" data-goto="Hoja2" aria-label="Siguiente">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M9 6l6 6-6 6"/>
+</svg>
+</button>
+
+<button class="icon-btn" data-open-filter aria-label="Filtros">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M4 6h16M7 12h10M10 18h4"/>
+</svg>
+</button>
+</div>
+</header>
+
+<div class="section-page" id="Hoja1-body">
+
+<div class="update-date"
+data-ui="analytics/chart"
+data-app-id="f748f9a1-a57d-478f-855f-26330f1f2123"
+data-object-id="QqBSeX"></div>
+
+<div class="tab-title">
+<h2>Venta + Cartera (TA-Digital-Geotravel)</h2>
+</div>
+
+<div class="tab-title"><p class="eyebrow serif">KPI</p></div>
+<div class="obj-card full-tall plain">
+<div class="obj-mount"
+data-ui="classic/chart"
+data-app-id="f748f9a1-a57d-478f-855f-26330f1f2123"
+data-object-id="PxMxDY"></div>
+</div>
+
+<div class="tab-title"><p class="eyebrow serif">Vs PPTO</p></div>
+<div class="obj-card full-tall plain">
+<div class="obj-mount"
+data-ui="classic/chart"
+data-app-id="f748f9a1-a57d-478f-855f-26330f1f2123"
+data-object-id="EMjpfL"></div>
+</div>
+
+<div class="tab-title"><p class="eyebrow serif">Generación Negocio</p></div>
+<div class="obj-card full-tall plain">
+<div class="obj-mount"
+data-ui="analytics/chart"
+data-app-id="f748f9a1-a57d-478f-855f-26330f1f2123"
+data-object-id="Kphjre"></div>
+</div>
+
+</div>
+</section>
+
+<!-- ============ PAGE: Hoja2 ============ -->
+
+<section class="page" id="page-Hoja2">
+
+<header class="app-header">
+<div class="header-side">
+<button class="icon-btn" data-open-drawer aria-label="Menú">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M4 6h16M4 12h16M4 18h16"/>
+</svg>
+</button>
+</div>
+
+<img class="header-logo" src="https://dagoavoris.github.io/DAGO/img/logo.svg" alt="Avoris" />
+
+<div class="header-side">
+<button class="icon-btn" data-goto="Hoja1" aria-label="Anterior">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M15 6l-6 6 6 6"/>
+</svg>
+</button>
+
+<button class="icon-btn" data-goto="Hoja3" aria-label="Siguiente">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M9 6l6 6-6 6"/>
+</svg>
+</button>
+
+<button class="icon-btn" data-open-filter aria-label="Filtros">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M4 6h16M7 12h10M10 18h4"/>
+</svg>
+</button>
+</div>
+</header>
+
+<div class="section-page" id="Hoja2-body">
+
+<div class="update-date"
+data-ui="analytics/chart"
+data-app-id="45cc875c-2eea-444d-b1e0-6344678f71d6"
+data-object-id="AcPeFb"></div>
+
+<div class="tab-title">
+<h2>ABC Proveedores (TA-Digital-Geotravel)</h2>
+</div>
+
+<div class="tab-title"><p class="eyebrow serif">Semana Vencida</p></div>
+<div class="obj-card full-tall plain">
+<div class="obj-mount"
+data-ui="classic/chart"
+data-app-id="45cc875c-2eea-444d-b1e0-6344678f71d6"
+data-object-id="PLxEEGD"></div>
+</div>
+
+<div class="tab-title"><p class="eyebrow serif">Mes Vencido</p></div>
+<div class="obj-card full-tall plain">
+<div class="obj-mount"
+data-ui="analytics/chart"
+data-app-id="45cc875c-2eea-444d-b1e0-6344678f71d6"
+data-object-id="qWKjTGK"></div>
+</div>
+
+</div>
+</section>
+
+<!-- ============ PAGE: Hoja3 ============ -->
+
+<section class="page" id="page-Hoja3">
+
+<header class="app-header">
+<div class="header-side">
+<button class="icon-btn" data-open-drawer aria-label="Menú">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M4 6h16M4 12h16M4 18h16"/>
+</svg>
+</button>
+</div>
+
+<img class="header-logo" src="https://dagoavoris.github.io/DAGO/img/logo.svg" alt="Avoris" />
+
+<div class="header-side">
+<button class="icon-btn" data-goto="Hoja2" aria-label="Anterior">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M15 6l-6 6 6 6"/>
+</svg>
+</button>
+
+<button class="icon-btn" data-goto="Hoja4" aria-label="Siguiente">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M9 6l6 6-6 6"/>
+</svg>
+</button>
+
+<button class="icon-btn" data-open-filter aria-label="Filtros">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M4 6h16M7 12h10M10 18h4"/>
+</svg>
+</button>
+</div>
+</header>
+
+<div class="section-page" id="Hoja3-body">
+
+<div class="update-date"
+data-ui="analytics/chart"
+data-app-id="20c49edc-8fed-4cc5-b73c-e40db9f6e30c"
+data-object-id="MNRtLjF"></div>
+
+<div class="tab-title"><h2>Ctool (TA-Digital-Geotravel)</h2></div>
+
+<div class="tab-title"><p class="eyebrow serif">CONVERSION POR MESES</p></div>
+<div class="obj-card full-tall plain">
+<div class="obj-mount"
+data-ui="analytics/chart"
+data-app-id="20c49edc-8fed-4cc5-b73c-e40db9f6e30c"
+data-object-id="jEEgQKK"></div>
+</div>
+
+<div class="tab-title"><p class="eyebrow serif">CONVERSION POR MAESTRO CECO</p></div>
+<div class="obj-card full-tall plain">
+<div class="obj-mount"
+data-ui="analytics/chart"
+data-app-id="20c49edc-8fed-4cc5-b73c-e40db9f6e30c"
+data-object-id="jQJudqm"></div>
+</div>
+
+</div>
+</section>
+
+<!-- ============ PAGE: Hoja4 ============ -->
+
+<section class="page" id="page-Hoja4">
+
+<header class="app-header">
+<div class="header-side">
+<button class="icon-btn" data-open-drawer aria-label="Menú">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M4 6h16M4 12h16M4 18h16"/>
+</svg>
+</button>
+</div>
+
+<img class="header-logo" src="https://dagoavoris.github.io/DAGO/img/logo.svg" alt="Avoris" />
+
+<div class="header-side">
+<button class="icon-btn" data-goto="Hoja3" aria-label="Anterior">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M15 6l-6 6 6 6"/>
+</svg>
+</button>
+
+<button class="icon-btn" data-goto="Hoja5" aria-label="Siguiente">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M9 6l6 6-6 6"/>
+</svg>
+</button>
+
+<button class="icon-btn" data-open-filter aria-label="Filtros">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M4 6h16M7 12h10M10 18h4"/>
+</svg>
+</button>
+</div>
+</header>
+
+<div class="section-page" id="Hoja4-body">
+
+<div class="update-date"
+data-ui="analytics/chart"
+data-app-id="1088df3b-29d7-48ec-97ba-1cdbe659d5e6"
+data-object-id="aTGtV"></div>
+
+<div class="tab-title"><h2>RRHH</h2></div>
+
+<div class="tab-title"><p class="eyebrow serif">Geolocalización (tabla)</p></div>
+<div class="obj-card full-tall plain">
+<div class="obj-mount"
+data-ui="analytics/chart"
+data-app-id="1088df3b-29d7-48ec-97ba-1cdbe659d5e6"
+data-object-id="NPmNnC"></div>
+</div>
+
+<div class="tab-title"><p class="eyebrow serif">Geolocalización (mapa)</p></div>
+<div class="obj-card full-tall plain">
+<div class="obj-mount"
+data-ui="classic/chart"
+data-app-id="1088df3b-29d7-48ec-97ba-1cdbe659d5e6"
+data-object-id="qUSpfg"></div>
+</div>
+
+<div class="tab-title"><p class="eyebrow serif">Listado empleados</p></div>
+<div class="obj-card full-tall plain">
+<div class="obj-mount"
+data-ui="analytics/chart"
+data-app-id="1088df3b-29d7-48ec-97ba-1cdbe659d5e6"
+data-object-id="WLZPnA"></div>
+</div>
+
+</div>
+</section>
+
+<!-- ============ PAGE: Hoja5 ============ -->
+
+<section class="page" id="page-Hoja5">
+
+<header class="app-header">
+<div class="header-side">
+<button class="icon-btn" data-open-drawer aria-label="Menú">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M4 6h16M4 12h16M4 18h16"/>
+</svg>
+</button>
+</div>
+
+<img class="header-logo" src="https://dagoavoris.github.io/DAGO/img/logo.svg" alt="Avoris" />
+
+<div class="header-side">
+<button class="icon-btn" data-goto="Hoja4" aria-label="Anterior">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M15 6l-6 6 6 6"/>
+</svg>
+</button>
+
+<button class="icon-btn" data-goto="Hoja6" aria-label="Siguiente">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M9 6l6 6-6 6"/>
+</svg>
+</button>
+
+<button class="icon-btn" data-open-filter aria-label="Filtros">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M4 6h16M7 12h10M10 18h4"/>
+</svg>
+</button>
+</div>
+</header>
+
+<div class="section-page" id="Hoja5-body">
+
+<div class="update-date"
+data-ui="analytics/chart"
+data-app-id="317d5e46-b448-4dd4-8dab-95e072ad1cb8"
+data-object-id="EjpJxc"></div>
+
+<div class="tab-title"><h2>Jira</h2></div>
+
+<div class="tab-title"><p class="eyebrow serif">Informadores</p></div>
+<div class="obj-card full-tall plain">
+<div class="obj-mount"
+data-ui="analytics/chart"
+data-app-id="317d5e46-b448-4dd4-8dab-95e072ad1cb8"
+data-object-id="nTrvYjj"></div>
+</div>
+
+<div class="tab-title"><p class="eyebrow serif">Maestro Ceco del informador</p></div>
+<div class="obj-card full-tall plain">
+<div class="obj-mount"
+data-ui="classic/chart"
+data-app-id="317d5e46-b448-4dd4-8dab-95e072ad1cb8"
+data-object-id="THnGxSj"></div>
+</div>
+
+<div class="tab-title"><p class="eyebrow serif">Sprint Actual BI</p></div>
+<div class="obj-card full-tall plain">
+<div class="obj-mount"
+data-ui="analytics/chart"
+data-app-id="317d5e46-b448-4dd4-8dab-95e072ad1cb8"
+data-object-id="WDGqr"></div>
+</div>
+
+<div class="tab-title"><p class="eyebrow serif">Cierre Jiras de BI</p></div>
+<div class="obj-card full-tall plain">
+<div class="obj-mount"
+data-ui="analytics/chart"
+data-app-id="317d5e46-b448-4dd4-8dab-95e072ad1cb8"
+data-object-id="QAMAeR"></div>
+</div>
+
+</div>
+</section>
+
+<!-- ============ PAGE: Hoja6 ============ -->
+
+<section class="page" id="page-Hoja6">
+
+<header class="app-header">
+<div class="header-side">
+<button class="icon-btn" data-open-drawer aria-label="Menú">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M4 6h16M4 12h16M4 18h16"/>
+</svg>
+</button>
+</div>
+
+<img class="header-logo" src="https://dagoavoris.github.io/DAGO/img/logo.svg" alt="Avoris" />
+
+<div class="header-side">
+<button class="icon-btn" data-goto="Hoja5" aria-label="Anterior">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M15 6l-6 6 6 6"/>
+</svg>
+</button>
+
+<button class="icon-btn" data-goto="Hoja7" aria-label="Siguiente">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M9 6l6 6-6 6"/>
+</svg>
+</button>
+
+<button class="icon-btn" data-open-filter aria-label="Filtros">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M4 6h16M7 12h10M10 18h4"/>
+</svg>
+</button>
+</div>
+</header>
+
+<div class="section-page" id="Hoja6-body">
+
+<div class="update-date"
+data-ui="analytics/chart"
+data-app-id="4a723848-9032-4dd2-89a8-f67230cd6fcf"
+data-object-id="eCqFG"></div>
+
+<div class="tab-title"><h2>Imserso TO</h2></div>
+
+<div class="tab-title"><p class="eyebrow serif">Reparto Plazas totales</p></div>
+<div class="obj-card full-tall plain">
+<div class="obj-mount"
+data-ui="analytics/chart"
+data-app-id="4a723848-9032-4dd2-89a8-f67230cd6fcf"
+data-object-id="zPckDJ"></div>
+</div>
+
+<div class="tab-title"><p class="eyebrow serif">Evolución Plazas Totales</p></div>
+<div class="obj-card full-tall plain">
+<div class="obj-mount"
+data-ui="analytics/chart"
+data-app-id="4a723848-9032-4dd2-89a8-f67230cd6fcf"
+data-object-id="PpzpHw"></div>
+</div>
+
+<div class="tab-title"><p class="eyebrow serif">Geolocalización B2B</p></div>
+<div class="obj-card full-tall plain">
+<div class="obj-mount"
+data-ui="classic/chart"
+data-app-id="4a723848-9032-4dd2-89a8-f67230cd6fcf"
+data-object-id="kYGuJZv"></div>
+</div>
+
+</div>
+</section>
+
+<!-- ============ PAGE: Hoja7 ============ -->
+
+<section class="page" id="page-Hoja7">
+
+<header class="app-header">
+<div class="header-side">
+<button class="icon-btn" data-open-drawer aria-label="Menú">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M4 6h16M4 12h16M4 18h16"/>
+</svg>
+</button>
+</div>
+
+<img class="header-logo" src="https://dagoavoris.github.io/DAGO/img/logo.svg" alt="Avoris" />
+
+<div class="header-side">
+<button class="icon-btn" data-goto="Hoja6" aria-label="Anterior">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M15 6l-6 6 6 6"/>
+</svg>
+</button>
+
+<button class="icon-btn" data-goto="Hoja8" aria-label="Siguiente">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M9 6l6 6-6 6"/>
+</svg>
+</button>
+
+<button class="icon-btn" data-open-filter aria-label="Filtros">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M4 6h16M7 12h10M10 18h4"/>
+</svg>
+</button>
+</div>
+</header>
+
+<div class="section-page" id="Hoja7-body">
+
+<div class="update-date"
+data-ui="analytics/chart"
+data-app-id="b47940e4-8412-47b5-986a-ff0beaa208c4"
+data-object-id="bnCuVz"></div>
+
+<div class="tab-title"><h2>Imserso TA</h2></div>
+
+<div class="tab-title"><p class="eyebrow serif">KPI</p></div>
+<div class="obj-card full-tall plain">
+<div class="obj-mount"
+data-ui="analytics/chart"
+data-app-id="b47940e4-8412-47b5-986a-ff0beaa208c4"
+data-object-id="zmbkdsy"></div>
+</div>
+
+<div class="tab-title"><p class="eyebrow serif">Maestro CECOS</p></div>
+<div class="obj-card full-tall plain">
+<div class="obj-mount"
+data-ui="classic/chart"
+data-app-id="b47940e4-8412-47b5-986a-ff0beaa208c4"
+data-object-id="CeHPc"></div>
+</div>
+
+<div class="tab-title"><p class="eyebrow serif">Geolocalización B2B</p></div>
+<div class="obj-card full-tall plain">
+<div class="obj-mount"
+data-ui="classic/chart"
+data-app-id="b47940e4-8412-47b5-986a-ff0beaa208c4"
+data-object-id="AaUpFN"></div>
+</div>
+
+</div>
+</section>
+
+<!-- ============ PAGE: Hoja8 ============ -->
+
+<section class="page" id="page-Hoja8">
+
+<header class="app-header">
+<div class="header-side">
+<button class="icon-btn" data-open-drawer aria-label="Menú">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M4 6h16M4 12h16M4 18h16"/>
+</svg>
+</button>
+</div>
+
+<img class="header-logo" src="https://dagoavoris.github.io/DAGO/img/logo.svg" alt="Avoris" />
+
+<div class="header-side">
+<button class="icon-btn" data-goto="Hoja7" aria-label="Anterior">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M15 6l-6 6 6 6"/>
+</svg>
+</button>
+
+<button class="icon-btn" data-open-filter aria-label="Filtros">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M4 6h16M7 12h10M10 18h4"/>
+</svg>
+</button>
+</div>
+</header>
+
+<div class="section-page" id="Hoja8-body">
+
+<div class="update-date"
+data-ui="analytics/chart"
+data-app-id="b01d082a-f041-4cf1-9191-28a10140f9d2"
+data-object-id="NRZDpP"></div>
+
+<div class="tab-title"><h2>Welcometickets</h2></div>
+
+<div class="tab-title"><p class="eyebrow serif">Mes Compra</p></div>
+<div class="obj-card full-tall plain">
+<div class="obj-mount"
+data-ui="classic/chart"
+data-app-id="b01d082a-f041-4cf1-9191-28a10140f9d2"
+data-object-id="nXpbHwD"></div>
+</div>
+
+<div class="tab-title"><p class="eyebrow serif">Mes Evento</p></div>
+<div class="obj-card full-tall plain">
+<div class="obj-mount"
+data-ui="classic/chart"
+data-app-id="b01d082a-f041-4cf1-9191-28a10140f9d2"
+data-object-id="GacYRmL"></div>
+</div>
+
+</div>
+</section>
+
+</div>
+
+<!-- ============ NAVEGACIÓN, DRAWER Y FILTROS ============ -->
+
+<script>
+(function(){
+
+var TABS = [
+"home","Hoja1","Hoja2","Hoja3","Hoja4",
+"Hoja5","Hoja6","Hoja7","Hoja8"
+];
+
+var FILTERS = {
+Hoja1:{app:"f748f9a1-a57d-478f-855f-26330f1f2123",panel:"qEXjSQ",clear:"AktNMR"},
+Hoja2:{app:"45cc875c-2eea-444d-b1e0-6344678f71d6",panel:"pgjZcWq",clear:"zYqVew"},
+Hoja3:{app:"20c49edc-8fed-4cc5-b73c-e40db9f6e30c",panel:"FfscDt",clear:"gPCaam"},
+Hoja4:{app:"1088df3b-29d7-48ec-97ba-1cdbe659d5e6",panel:"jZSwYff",clear:"PcPPcZ"},
+Hoja5:{app:"317d5e46-b448-4dd4-8dab-95e072ad1cb8",panel:"DmHG",clear:"Eszxyp"},
+Hoja6:{app:"4a723848-9032-4dd2-89a8-f67230cd6fcf",panel:"AXkmLjm",clear:"ukvU"},
+Hoja7:{app:"b47940e4-8412-47b5-986a-ff0beaa208c4",panel:"juGeE",clear:"PBDVm"},
+Hoja8:{app:"b01d082a-f041-4cf1-9191-28a10140f9d2",panel:"JURqhbB",clear:"YTSCqSs"}
+};
+
+var currentFilterTab = null;
+
+function goto(tab){
+
+if(!window.AUTH_OK) return;
+
+if(typeof window.esHojaAccesible === "function" &&
+   !window.esHojaAccesible(tab)) return;
+
+if(TABS.indexOf(tab) === -1) return;
+
+TABS.forEach(function(t){
+document.getElementById("page-"+t).classList.toggle("active",t===tab);
+});
+
+document.querySelectorAll(".drawer nav button[data-goto]").forEach(function(b){
+b.classList.toggle("active",b.getAttribute("data-goto")===tab);
+});
+
+closeDrawer();
+closeFilter();
+window.scrollTo(0,0);
+
+}
+
+window.goto = goto;
+
+document.querySelectorAll("[data-goto]").forEach(function(btn){
+
+btn.addEventListener("click",function(){
+goto(btn.getAttribute("data-goto"));
+});
+
+});
+
+/* ---------- Drawer ---------- */
+
+var drawer = document.getElementById("drawer");
+var drawerScrim = document.getElementById("drawerScrim");
+
+function openDrawer(){
+if(!window.AUTH_OK) return;
+drawer.classList.add("open");
+drawerScrim.classList.add("open");
+}
+
+function closeDrawer(){
+drawer.classList.remove("open");
+drawerScrim.classList.remove("open");
+}
+
+document.querySelectorAll("[data-open-drawer]").forEach(function(b){
+b.addEventListener("click",openDrawer);
+});
+
+document.getElementById("drawerClose").addEventListener("click",closeDrawer);
+drawerScrim.addEventListener("click",closeDrawer);
+
+/* ---------- Filtros ---------- */
+
+var filterDrawer = document.getElementById("filterDrawer");
+var filterScrim = document.getElementById("filterScrim");
+var filterMountWrap = document.getElementById("filterMountWrap");
+var clearFiltersMount = document.getElementById("clearFiltersMount");
+
+function createEmbed(appId,objectId){
+
+var el = document.createElement("qlik-embed");
+
+el.setAttribute("ui","analytics/chart");
+el.setAttribute("app-id",appId);
+el.setAttribute("object-id",objectId);
+
+el.style.width="100%";
+el.style.height="100%";
+el.style.display="block";
+
+return el;
+
+}
+
+function openFilter(){
+
+if(!window.AUTH_OK) return;
+
+var activeTab = TABS.filter(function(t){
+return document.getElementById("page-"+t).classList.contains("active");
+})[0];
+
+if(typeof window.esHojaAccesible === "function" &&
+   !window.esHojaAccesible(activeTab)) return;
+
+var cfg = FILTERS[activeTab];
+
+if(!cfg) return;
+
+if(currentFilterTab !== activeTab){
+
+filterMountWrap.innerHTML="";
+clearFiltersMount.innerHTML="";
+
+filterMountWrap.appendChild(createEmbed(cfg.app,cfg.panel));
+clearFiltersMount.appendChild(createEmbed(cfg.app,cfg.clear));
+
+currentFilterTab=activeTab;
+
+}
+
+filterDrawer.classList.add("open");
+filterScrim.classList.add("open");
+
+}
+
+function closeFilter(){
+filterDrawer.classList.remove("open");
+filterScrim.classList.remove("open");
+}
+
+document.querySelectorAll("[data-open-filter]").forEach(function(b){
+b.addEventListener("click",openFilter);
+});
+
+document.getElementById("filterClose").addEventListener("click",closeFilter);
+filterScrim.addEventListener("click",closeFilter);
+
+})();
+</script>
+
+<!-- ============ PRECARGA CONTROLADA ============ -->
+
+<script>
+(function(){
+
+var CONCURRENCY=4;
+
+var HOJAS_ORDEN=[
+"Hoja1","Hoja2","Hoja3","Hoja4",
+"Hoja5","Hoja6","Hoja7","Hoja8"
+];
+
+var queue=[];
+var activeCount=0;
+var loadedMounts=new WeakSet();
+
+window.AUTH_OK=false;
+window.precargaIniciada=false;
+window.HOJAS_ACCESIBLES=[];
+
+function mountsOfHoja(hojaId){
+
+var root=document.getElementById("page-"+hojaId);
+
+if(!root) return [];
+
+return Array.prototype.slice.call(
+root.querySelectorAll("[data-app-id]")
+);
+
+}
+
+function crearEmbed(mount){
+
+if(loadedMounts.has(mount)) return null;
+
+var loader=document.createElement("div");
+
+loader.className="qlik-loading";
+
+loader.innerHTML=
+'<div class="qlik-spinner"></div>'+
+'<span>Actualizando datos...</span>';
+
+mount.appendChild(loader);
+
+var embed=document.createElement("qlik-embed");
+
+embed.setAttribute("ui",mount.getAttribute("data-ui"));
+embed.setAttribute("app-id",mount.getAttribute("data-app-id"));
+embed.setAttribute("object-id",mount.getAttribute("data-object-id"));
+
+mount.appendChild(embed);
+
+var loaderOculto=false;
+
+function ocultarLoader(){
+
+if(loaderOculto) return;
+
+loaderOculto=true;
+
+loader.classList.add("hidden");
+
+setTimeout(function(){
+loader.remove();
+},300);
+
+}
+
+embed.addEventListener("load",ocultarLoader,{once:true});
+
+setTimeout(ocultarLoader,5000);
+
+loadedMounts.add(mount);
+
+return embed;
+
+}
+
+function encolarHoja(hojaId,prioridad){
+
+if(!window.AUTH_OK) return;
+
+if(window.HOJAS_ACCESIBLES.indexOf(hojaId)===-1) return;
+
+var pendientes=mountsOfHoja(hojaId).filter(function(m){
+return !loadedMounts.has(m);
+});
+
+if(!pendientes.length) return;
+
+queue=queue.filter(function(m){
+return pendientes.indexOf(m)===-1;
+});
+
+if(prioridad){
+queue=pendientes.concat(queue);
+}else{
+queue=queue.concat(pendientes);
+}
+
+procesarCola();
+
+}
+
+function procesarCola(){
+
+if(!window.AUTH_OK) return;
+
+while(activeCount<CONCURRENCY && queue.length){
+
+var mount=queue.shift();
+
+if(loadedMounts.has(mount)) continue;
+
+activeCount++;
+
+var embed=crearEmbed(mount);
+
+if(!embed){
+activeCount--;
+continue;
+}
+
+(function(embedActual){
+
+var terminado=false;
+
+function onDone(){
+
+if(terminado) return;
+
+terminado=true;
+activeCount--;
+
+procesarCola();
+
+}
+
+embedActual.addEventListener("load",onDone,{once:true});
+
+setTimeout(onDone,2500);
+
+})(embed);
+
+}
+
+}
+
+function iniciarPrecargaPermitida(hojaActual){
+
+if(!window.AUTH_OK) return;
+
+if(window.precargaIniciada) return;
+
+window.precargaIniciada=true;
+
+(window.HOJAS_ACCESIBLES||[]).forEach(function(h){
+
+if(h!==hojaActual){
+encolarHoja(h,false);
+}
+
+});
+
+console.log("Precargando hojas accesibles:",window.HOJAS_ACCESIBLES);
+
+}
+
+document.addEventListener("click",function(e){
+
+if(!window.AUTH_OK) return;
+
+var el=e.target.closest?e.target.closest("[data-goto]"):null;
+
+if(!el) return;
+
+var destino=el.getAttribute("data-goto");
+
+if(HOJAS_ORDEN.indexOf(destino)!==-1){
+encolarHoja(destino,true);
+}
+
+},true);
+
+window.iniciarPrecargaPermitida=iniciarPrecargaPermitida;
+
+})();
+</script>
+
+<!-- ============ AUTENTICACIÓN Y CONTROL DE ACCESO ============ -->
+
+<script>
+(function(){
+
+var QLIK_HOST="https://avoristravel.eu.qlikcloud.com";
+
+var ORDEN=[
+"home","Hoja1","Hoja2","Hoja3","Hoja4",
+"Hoja5","Hoja6","Hoja7","Hoja8"
+];
+
+var APP_POR_HOJA={
+"Hoja1":"f748f9a1-a57d-478f-855f-26330f1f2123",
+"Hoja2":"45cc875c-2eea-444d-b1e0-6344678f71d6",
+"Hoja3":"20c49edc-8fed-4cc5-b73c-e40db9f6e30c",
+"Hoja4":"1088df3b-29d7-48ec-97ba-1cdbe659d5e6",
+"Hoja5":"317d5e46-b448-4dd4-8dab-95e072ad1cb8",
+"Hoja6":"4a723848-9032-4dd2-89a8-f67230cd6fcf",
+"Hoja7":"b47940e4-8412-47b5-986a-ff0beaa208c4",
+"Hoja8":"b01d082a-f041-4cf1-9191-28a10140f9d2"
+};
+
+var accesibles=null;
+
+var authMessage=document.getElementById("auth-message");
+var authLoading=document.getElementById("auth-loading");
+var authError=document.getElementById("auth-error");
+var authRetry=document.getElementById("auth-retry");
+var authBootstrap=document.getElementById("auth-bootstrap");
+
+function esperar(ms){
+return new Promise(function(resolve){
+setTimeout(resolve,ms);
+});
+}
+
+/* ---------- Obtener token ---------- */
+
+function getQlikToken(){
+
+for(var i=0;i<sessionStorage.length;i++){
+
+var key=sessionStorage.key(i);
+
+if(
+key &&
+key.indexOf("qlik")!==-1 &&
+key.indexOf("access-token")!==-1
+){
+
+var val=sessionStorage.getItem(key);
+
+if(val) return val;
+
+}
+
+}
+
+return null;
+
+}
+
+/* ---------- Validar sesión ---------- */
+
+async function validarToken(token){
+
+var resp=await fetch(
+QLIK_HOST+"/api/v1/users/me",
+{
+headers:{
+"Authorization":"Bearer "+token,
+"Accept":"application/json"
+}
+}
+);
+
+if(!resp.ok){
+throw new Error("La sesión de Qlik no es válida. HTTP "+resp.status);
+}
+
+return await resp.json();
+
+}
+
+/* ---------- Usuario ---------- */
+
+function cargarUsuario(usuario){
+
+var nombreControl=document.querySelector("#userWelcome .nombre");
+
+if(!nombreControl) return;
+
+nombreControl.textContent=
+usuario.name ||
+usuario.email ||
+usuario.subject ||
+"Usuario";
+
+}
+
+/* ---------- Acceso ---------- */
+
+function esAccesible(hojaId){
+
+if(!window.AUTH_OK) return false;
+
+if(hojaId==="home") return true;
+
+if(accesibles===null) return false;
+
+return accesibles.indexOf(hojaId)!==-1;
+
+}
+
+window.esHojaAccesible=esAccesible;
+
+function siguienteAccesible(desdeId,direccion){
+
+var idx=ORDEN.indexOf(desdeId);
+
+for(
+var i=idx+direccion;
+i>=0 && i<ORDEN.length;
+i+=direccion
+){
+
+if(esAccesible(ORDEN[i])) return ORDEN[i];
+
+}
+
+return null;
+
+}
+
+/* ---------- Actualizar flechas ---------- */
+
+function actualizarFlechas(){
+
+ORDEN.forEach(function(hojaId){
+
+var seccion=document.getElementById("page-"+hojaId);
+
+if(!seccion) return;
+
+var btnAnterior=seccion.querySelector(
+'.icon-btn[aria-label="Anterior"]'
+);
+
+var btnSiguiente=seccion.querySelector(
+'.icon-btn[aria-label="Siguiente"]'
+);
+
+if(btnAnterior){
+
+var destinoAnt=siguienteAccesible(hojaId,-1);
+
+if(destinoAnt){
+
+btnAnterior.setAttribute("data-goto",destinoAnt);
+btnAnterior.style.display="";
+
+}else{
+
+btnAnterior.style.display="none";
+
+}
+
+}
+
+if(btnSiguiente){
+
+var destinoSig=siguienteAccesible(hojaId,1);
+
+if(destinoSig){
+
+btnSiguiente.setAttribute("data-goto",destinoSig);
+btnSiguiente.style.display="";
+
+}else{
+
+btnSiguiente.style.display="none";
+
+}
+
+}
+
+});
+
+}
+
+/* ---------- Menú ---------- */
+
+function actualizarMenu(){
+
+document.querySelectorAll(".drawer nav button[data-goto]").forEach(function(btn){
+
+var hojaId=btn.getAttribute("data-goto");
+
+btn.style.display=esAccesible(hojaId)?"":"none";
+
+});
+
+}
+
+/* ---------- Comprobar permisos ---------- */
+
+async function filtrarAccesoPorApp(token){
+
+var headers={
+"Accept":"application/json",
+"Authorization":"Bearer "+token
+};
+
+var checks=Object.keys(APP_POR_HOJA).map(async function(hojaId){
+
+var appId=APP_POR_HOJA[hojaId];
+
+try{
+
+var resp=await fetch(
+QLIK_HOST+"/api/v1/apps/"+appId,
+{headers:headers}
+);
+
+return{
+hojaId:hojaId,
+ok:resp.ok,
+status:resp.status
+};
+
+}catch(err){
+
+console.error("Error comprobando "+hojaId,err);
+
+return{
+hojaId:hojaId,
+ok:false,
+status:0
+};
+
+}
+
+});
+
+var resultados=await Promise.all(checks);
+
+accesibles=resultados.filter(function(r){
+return r.ok;
+}).map(function(r){
+return r.hojaId;
+});
+
+window.HOJAS_ACCESIBLES=accesibles.slice();
+
+console.log("Hojas permitidas:",window.HOJAS_ACCESIBLES);
+
+}
+
+/* ---------- Bloqueo navegación ---------- */
+
+document.addEventListener("click",function(e){
+
+var el=e.target.closest?e.target.closest("[data-goto]"):null;
+
+if(!el) return;
+
+var destino=el.getAttribute("data-goto");
+
+if(!esAccesible(destino)){
+
+e.preventDefault();
+e.stopImmediatePropagation();
+e.stopPropagation();
+
+console.warn("Acceso denegado:",destino);
+
+}
+
+},true);
+
+/* ---------- Iniciar OAuth ---------- */
+
+function iniciarOAuth(){
+
+authMessage.textContent="Iniciando sesión en Qlik...";
+
+authBootstrap.innerHTML="";
+
+var embed=document.createElement("qlik-embed");
+
+embed.setAttribute("ui","analytics/chart");
+
+embed.setAttribute(
+"app-id",
+APP_POR_HOJA["Hoja1"]
+);
+
+embed.setAttribute(
+"object-id",
+"QqBSeX"
+);
+
+authBootstrap.appendChild(embed);
+
+}
+
+/* ---------- Esperar token ---------- */
+
+async function esperarToken(){
+
+var inicio=Date.now();
+
+while(Date.now()-inicio<30000){
+
+var token=getQlikToken();
+
+if(token) return token;
+
+await esperar(500);
+
+}
+
+throw new Error(
+"No se ha completado la autenticación OAuth en 30 segundos."
+);
+
+}
+
+/* ---------- Error visible ---------- */
+
+function mostrarError(error){
+
+console.error("Error de autenticación Qlik:",error);
+
+window.AUTH_OK=false;
+
+document.getElementById("app").style.display="none";
+
+authMessage.textContent="No se ha podido iniciar sesión en Qlik.";
+
+authError.textContent=error.message || "Error desconocido de autenticación.";
+
+authError.style.display="block";
+authRetry.style.display="block";
+
+}
+
+/* ---------- INICIO PRINCIPAL ---------- */
+
+async function iniciarAplicacion(){
+
+window.AUTH_OK=false;
+
+authLoading.classList.remove("hidden");
+
+authError.style.display="none";
+authRetry.style.display="none";
+
+authMessage.textContent="Inicializando Qlik...";
+
+try{
+
+/* 1. Esperar librería */
+
+await Promise.race([
+
+customElements.whenDefined("qlik-embed"),
+
+esperar(15000).then(function(){
+throw new Error("No se ha podido cargar la librería Qlik Embed.");
+})
+
+]);
+
+/* 2. Comprobar token */
+
+authMessage.textContent="Comprobando sesión de Qlik...";
+
+var token=getQlikToken();
+
+/* 3. Si no hay token, iniciar OAuth */
+
+if(!token){
+
+iniciarOAuth();
+
+token=await esperarToken();
+
+}
+
+/* 4. Validar usuario */
+
+authMessage.textContent="Validando usuario...";
+
+var usuario=await validarToken(token);
+
+/* 5. Comprobar permisos */
+
+authMessage.textContent="Comprobando permisos...";
+
+await filtrarAccesoPorApp(token);
+
+/* 6. Cargar usuario */
+
+cargarUsuario(usuario);
+
+/* 7. Habilitar aplicación */
+
+window.AUTH_OK=true;
+
+/* 8. Actualizar navegación */
+
+actualizarMenu();
+actualizarFlechas();
+
+/* 9. Mostrar aplicación */
+
+document.getElementById("app").style.display="block";
+
+authLoading.classList.add("hidden");
+
+/* 10. Iniciar precarga */
+
+if(window.iniciarPrecargaPermitida){
+
+window.iniciarPrecargaPermitida(null);
+
+}
+
+console.log("Autenticación Qlik completada correctamente.")
