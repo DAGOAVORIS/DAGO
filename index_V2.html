@@ -1864,7 +1864,9 @@ authRetry.style.display="block";
 /* ---------- INICIO PRINCIPAL ---------- */
 
 async function iniciarAplicacion(){
-
+    
+console.log("DAGO: iniciarAplicacion ejecutada");
+    
 window.AUTH_OK=false;
 
 authLoading.classList.remove("hidden");
@@ -1943,4 +1945,42 @@ window.iniciarPrecargaPermitida(null);
 
 }
 
-console.log("Autenticación Qlik completada correctamente.")
+console.log("Autenticación Qlik completada correctamente.");
+
+} catch(error) {
+
+    mostrarError(error);
+
+}
+
+}
+
+/* ---------- REINTENTAR ---------- */
+
+authRetry.addEventListener("click", function(){
+
+    iniciarAplicacion();
+
+});
+
+/* ---------- INICIAR APLICACIÓN ---------- */
+
+if(document.readyState === "loading"){
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        iniciarAplicacion,
+        {once:true}
+    );
+
+}else{
+
+    iniciarAplicacion();
+
+}
+
+})();
+</script>
+
+</body>
+</html>
