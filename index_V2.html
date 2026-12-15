@@ -1209,8 +1209,122 @@
                 $('auth-retry').addEventListener('click', iniciar);
                 window.addEventListener('load', iniciar, {once: true});
             })();
-        </script>
-    </div>
-</body>
+         </script>
+ </div>
 
+ <!-- ===== BARRA LATERAL AMARILLA ===== -->
+
+ <div id="scroll-lateral">
+     <div id="scroll-lateral-thumb"></div>
+ </div>
+<!-- ===== CONTROL SCROLL LATERAL ===== -->
+
+<script>
+(function(){
+
+    const barra = document.getElementById("scroll-lateral");
+    const thumb = document.getElementById("scroll-lateral-thumb");
+
+    let arrastrando = false;
+
+    function actualizarScroll(){
+
+        const alturaPagina = document.documentElement.scrollHeight;
+        const alturaVentana = window.innerHeight;
+
+        const maxScroll = alturaPagina - alturaVentana;
+
+        if(maxScroll <= 0){
+            barra.style.display = "none";
+            return;
+        }
+
+        barra.style.display = "block";
+
+        const alturaBarra = barra.clientHeight;
+
+        const alturaThumb = Math.min(
+            alturaBarra,
+            Math.max(60, alturaBarra * alturaVentana / alturaPagina)
+        );
+
+        thumb.style.height = alturaThumb + "px";
+
+        const recorrido = alturaBarra - alturaThumb;
+
+        const posicion = maxScroll > 0
+            ? window.scrollY / maxScroll * recorrido
+            : 0;
+
+        thumb.style.top = posicion + "px";
+
+    }
+
+    function moverScroll(e){
+
+        const rect = barra.getBoundingClientRect();
+
+        const alturaThumb = thumb.offsetHeight;
+
+        const recorrido = rect.height - alturaThumb;
+
+        if(recorrido <= 0) return;
+
+        const posicion = Math.max(
+            0,
+            Math.min(
+                e.clientY - rect.top - alturaThumb / 2,
+                recorrido
+            )
+        );
+
+        const maxScroll =
+            document.documentElement.scrollHeight - window.innerHeight;
+
+        window.scrollTo(
+            0,
+            posicion / recorrido * maxScroll
+        );
+
+    }
+
+    barra.addEventListener("pointerdown",function(e){
+
+        arrastrando = true;
+
+        barra.setPointerCapture(e.pointerId);
+
+        moverScroll(e);
+
+    });
+
+    barra.addEventListener("pointermove",function(e){
+
+        if(arrastrando){
+            moverScroll(e);
+        }
+
+    });
+
+    barra.addEventListener("pointerup",function(){
+        arrastrando = false;
+    });
+
+    barra.addEventListener("pointercancel",function(){
+        arrastrando = false;
+    });
+
+    window.addEventListener("scroll",actualizarScroll);
+
+    window.addEventListener("resize",actualizarScroll);
+
+    const observer = new ResizeObserver(actualizarScroll);
+
+    observer.observe(document.body);
+
+    actualizarScroll();
+
+})();
+</script>
+</body>
 </html>
