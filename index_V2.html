@@ -421,14 +421,37 @@
             height: 50vh;
             min-height: 420px
         }
-        /* ===== ESPACIO LATERAL PARA SCROLL ===== */
-        .obj-card.full-tall{
-            margin-left:8px;
-            margin-right:32px;
-            width:auto;
+        /* ===== ESPACIO RESERVADO PARA SCROLL ===== */
+        /* Reservar espacio derecho en todas las hojas Qlik */
+        .section-page{
+            padding-right:32px;
+            box-sizing:border-box;
         }
-        .obj-card.full-tall .obj-mount{
+        
+        /* Objetos Qlik */
+        .section-page .obj-card.full-tall{
+            margin-left:8px;
+            margin-right:8px;
+            width:auto;
+            max-width:calc(100% - 16px);
+        }
+        
+        /* Contenido de los objetos */
+        .section-page .obj-mount{
             width:100%;
+            max-width:100%;
+        }
+        
+        /* Fecha de actualización */
+        .section-page .update-date{
+            margin-left:8px;
+            margin-right:8px;
+        }
+        
+        /* Títulos */
+        .section-page .tab-title{
+            padding-left:16px;
+            padding-right:8px;
         }
 
         .obj-card.full-tall.plain {
