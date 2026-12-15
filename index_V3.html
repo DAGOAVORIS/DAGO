@@ -76,15 +76,15 @@
         }
 
         #app {
-            max-width: 640px;
-            margin: 0 auto;
-            background: #fff;
-            min-height: 100vh;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, .10);
-            border-left: 1px solid rgba(255, 255, 255, .5);
-            border-right: 1px solid rgba(255, 255, 255, .5);
-            display: none
-        }
+    max-width: 640px;
+    margin: 0 auto;
+    background: #fff;
+    min-height: 0;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, .10);
+    border-left: 1px solid rgba(255, 255, 255, .5);
+    border-right: 1px solid rgba(255, 255, 255, .5);
+    display: none;
+}
 
         .app-header {
             position: sticky;
@@ -356,9 +356,10 @@
         }
 
         .section-page {
-            background: var(--cream);
-            min-height: calc(100vh - var(--header-h))
-        }
+    background: var(--cream);
+    min-height: 0;
+    padding-bottom: 12px;
+}
 
         .tab-title {
             padding: 18px 16px 6px
@@ -666,6 +667,16 @@
     line-height:1;
     pointer-events:none;
     user-select:none;
+}
+
+/* ===== AJUSTE FINAL DE HOJAS ===== */
+
+.section-page .obj-card:last-child {
+    margin-bottom: 12px;
+}
+
+.home-article {
+    padding-bottom: 20px;
 }
 </style>
 </head>
