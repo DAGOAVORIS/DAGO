@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+    <title>DaGo | Avoris</title>
+    <script crossorigin="anonymous" type="application/javascript"
+        src="https://cdn.jsdelivr.net/npm/@qlik/embed-web-components@1/dist/index.min.js"
+        data-host="https://avoristravel.eu.qlikcloud.com" data-client-id="01a061f9bd8dcbfdee90252b6ea3e9d5"
+        data-redirect-uri="https://dagoavoris.github.io/DAGO/oauth-callback.html" data-access-token-storage="session"
+        data-auth-type="Oauth2" data-auto-redirect="true"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --cream: #F3F5F7;
+            --white: #fff;
+            --ink: #14212A;
+            --teal: #3f3e3e;
+            --gold: #FFDE21;
+            --line: rgba(21, 34, 41, .08);
+            --muted: #64707A;
+            --header-h: 48px;
+            --safe-t: env(safe-area-inset-top, 0px);
+            --safe-b: env(safe-area-inset-bottom, 0px);
+            --shadow: 0 8px 30px rgba(0, 0, 0, .08)
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0
+        }
+
+        body {
+            background: linear-gradient(180deg, #f7f8fa 0%, #eef2f5 100%);
+            font-family: 'Inter', sans-serif;
+            color: var(--ink);
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden
+        }
+
+        h1,
+        h2,
+        h3,
+        .serif {
+            font-family: 'Fraunces', Georgia, serif
+        }
+
+        button {
+            font-family: inherit;
+            border: none;
+            background: none;
+            cursor: pointer;
+            color: inherit
+        }
+
+        img {
+            max-width: 100%;
+            display: block
+        }
+
+        qlik-embed {
+            display: block;
+            width: 100%;
+            height: 100%
+        }
+
+        #app {
+    max-width: 640px;
+    margin: 0 auto;
+    background: #fff;
+    min-height: 0;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, .10);
+    border-left: 1px solid rgba(255, 255, 255, .5);
+    border-right: 1px solid rgba(255, 255, 255, .5);
+    display: none;
+}
+
+        .app-header {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            height: calc(var(--header-h) + var(--safe-t));
+            padding-top: var(--safe-t);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--white);
+            border-bottom: 1px solid var(--line);
+            padding-left: 14px;
+            padding-right: 10px
+        }
+
+        .header-side {
+            display: flex;
+            align-items: center;
+            gap: 6px
+        }
+
+        .icon-btn {
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            color: var(--ink);
+            transition: background .15s ease
+        }
+
+        .icon-btn:active {
+            background: rgba(21, 34, 41, .08)
+        }
+
+        .header-logo {
+            height: 20px
+        }
+
+        .icon-btn svg {
+            width: 20px;
+            height: 20px
+        }
+
+        .drawer-scrim,
+        .filter-scrim {
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 16, 20, .45);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .25s ease;
+            z-index: 80
+        }
+
+        .drawer-scrim.open,
+        .filter-scrim.open {
+            opacity: 1;
+            pointer-events: auto
+        }
+
+        .drawer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 78%;
+            max-width: 320px;
+            background: var(--teal);
+            color: #fff;
+            z-index: 90;
+            transform: translateX(-100%);
+            transition: transform .3s cubic-bezier(.4, 0, .2, 1);
+            padding: calc(24px + var(--safe-t)) 22px 24px;
+            display: flex;
+            flex-direction: column
+        }
+
+        .drawer.open {
+            transform: translateX(0)
+        }
+
+        .drawer nav {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            flex: 1;
+            overflow-y: auto;
+            min-height: 0;
+            padding-right: 4px
+        }
+
+        .user-welcome {
+            padding: 0 12px 18px;
+            margin-bottom: 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, .12)
+        }
+
+        .user-welcome .saludo {
+            display: block;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            color: rgba(255, 255, 255, .55)
+        }
+
+        .user-welcome .nombre {
+            display: block;
+            margin-top: 4px;
+            font-family: 'Fraunces', serif;
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--gold);
+            line-height: 1.2
+        }
+
+        .drawer nav button {
+            text-align: left;
+            padding: 10px 12px;
+            font-family: 'Fraunces', serif;
+            font-size: 16px;
+            color: #fff;
+            border-bottom: 1px solid rgba(255, 255, 255, .12);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between
+        }
+
+        .drawer nav button.active {
+            color: var(--teal);
+            background: var(--gold);
+            border-bottom-color: transparent;
+            font-weight: 600
+        }
+
+        .drawer-foot {
+            margin-top: auto;
+            font-size: 12px;
+            color: rgba(255, 255, 255, .55);
+            padding-top: 16px
+        }
+
+/* ===== CONTROL DE VISIBILIDAD DE HOJAS ===== */
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+    position: relative;
+}
+
+        .hero {
+            position: relative;
+            height: 38vh;
+            min-height: 260px;
+            overflow: hidden;
+            background: var(--teal)
+        }
+
+        .hero video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(0, 0, 0, .1), rgba(0, 0, 0, .15) 40%, rgba(0, 0, 0, .7))
+        }
+
+        .hero-content {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            padding: 0 22px 18px;
+            color: #fff;
+            z-index: 2
+        }
+
+        .hero-kicker {
+            font-size: 12px;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--gold);
+            font-weight: 600;
+            margin: 0
+        }
+
+        .hero-title {
+            font-size: 22px;
+            line-height: 1.18;
+            font-weight: 500;
+            margin: 4px 0 0;
+            max-width: 340px
+        }
+
+        .home-feature-img {
+            width: 100%;
+            display: block
+        }
+
+        .home-article {
+            padding: 26px 22px 50px
+        }
+
+        .home-article h2 {
+            font-size: 26px;
+            line-height: 1.22;
+            font-weight: 500;
+            margin: 0 0 14px
+        }
+
+        .byline {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 16px
+        }
+
+        .byline .dot {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex: none
+        }
+
+        .byline .dot::after {
+            content: '';
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--teal)
+        }
+
+        .byline span {
+            font-size: 13px;
+            color: var(--muted)
+        }
+
+        .home-article p {
+            font-size: 15.5px;
+            line-height: 1.65;
+            color: #33424a;
+            margin: 0
+        }
+
+        .hr-thin {
+            border: none;
+            border-top: 1px solid var(--line);
+            margin: 0 0 18px
+        }
+
+        .section-page {
+    background: var(--cream);
+    min-height: 0;
+    padding-bottom: 12px;
+}
+
+        .tab-title {
+            padding: 18px 16px 6px
+        }
+
+        .tab-title .eyebrow {
+            margin: 0 0 2px;
+            font-size: 13px;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            font-weight: 500
+        }
+
+        .tab-title h2 {
+            margin: 0;
+            font-size: 23px;
+            font-weight: 700;
+            color: var(--ink)
+        }
+
+        .update-date {
+            margin: 12px 16px;
+            height: 36px;
+            background: #3f3e3e;
+            border-radius: 999px;
+            padding: 0 14px;
+            display: flex;
+            align-items: center;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, .08);
+            position: relative
+        }
+
+        .update-date qlik-embed {
+            width: 100%;
+            height: 100%;
+            display: block
+        }
+
+        .obj-card {
+            background: #fff;
+            border-radius: 14px;
+            border: 1px solid var(--line);
+            position: relative;
+            margin: 0 16px 16px;
+            padding: 6px
+        }
+
+        .obj-card.plain {
+            background: #fff;
+            border: 1px solid #E9ECEF;
+            border-radius: 16px;
+            padding: 12px;
+            box-shadow: var(--shadow);
+            margin: 0 12px 16px
+        }
+
+        .obj-card.full-tall {
+            height: 50vh;
+            min-height: 420px
+        }
+        /* ===== ESPACIO RESERVADO PARA SCROLL ===== */
+        /* Reservar espacio derecho en todas las hojas Qlik */
+        .section-page{
+            padding-right:20px;
+            box-sizing:border-box;
+        }
+        
+        /* Objetos Qlik */
+        .section-page .obj-card.full-tall{
+            margin-left:8px;
+            margin-right:8px;
+            width:auto;
+            max-width:calc(100% - 16px);
+        }
+        
+        /* Contenido de los objetos */
+        .section-page .obj-mount{
+            width:100%;
+            max-width:100%;
+        }
+        
+        /* Fecha de actualización */
+        .section-page .update-date{
+            margin-left:8px;
+            margin-right:8px;
+        }
+        
+        /* Títulos */
+        .section-page .tab-title{
+            padding-left:16px;
+            padding-right:8px;
+        }
+
+        .obj-card.full-tall.plain {
+            padding: 6px 10px
+        }
+
+        .obj-card.full-tall .obj-mount {
+            overflow: auto
+        }
+
+        .obj-mount {
+            width: 100%;
+            height: 100%;
+            min-height: 190px;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative
+        }
+
+        .obj-card.full-tall .obj-mount {
+            min-height: 100%;
+            height: 100%
+        }
+
+        .filter-drawer {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 84%;
+            max-width: 340px;
+            background: #fff;
+            z-index: 95;
+            transform: translateX(100%);
+            transition: transform .3s cubic-bezier(.4, 0, .2, 1);
+            display: flex;
+            flex-direction: column;
+            padding: calc(18px + var(--safe-t)) 16px 20px
+        }
+
+        .filter-drawer.open {
+            transform: translateX(0)
+        }
+
+        .filter-drawer-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px
+        }
+
+        .filter-drawer-head h3 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 500
+        }
+
+        .filter-mount-wrap {
+            flex: 1;
+            overflow-y: auto;
+            border-radius: 10px;
+            min-height: 200px
+        }
+
+        .clear-filters-mount {
+            margin-top: 14px;
+            height: 52px;
+            border-radius: 10px;
+            overflow: hidden
+        }
+
+        @media(min-width:561px) {
+            #app {
+                border-left: 1px solid var(--line);
+                border-right: 1px solid var(--line)
+            }
+        }
+
+        @media(orientation:landscape) {
+            #app {
+                max-width: min(1100px, 100%)
+            }
+        }
+
+        .qlik-loading {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: rgba(255, 255, 255, .95);
+            z-index: 10;
+            transition: opacity .3s ease
+        }
+
+        .qlik-loading.hidden {
+            opacity: 0;
+            pointer-events: none
+        }
+
+        .qlik-spinner {
+            width: 34px;
+            height: 34px;
+            border: 3px solid rgba(0, 0, 0, .12);
+            border-top-color: var(--gold);
+            border-radius: 50%;
+            animation: spin 1s linear infinite
+        }
+
+        .qlik-loading span {
+            font-size: 14px;
+            color: var(--muted);
+            font-weight: 500
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg)
+            }
+        }
+
+        #auth-loading {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            padding: 24px;
+            text-align: center
+        }
+
+        #auth-loading.hidden {
+            display: none
+        }
+
+        #auth-loading span {
+            font-size: 14px;
+            color: #64707A;
+            font-weight: 500
+        }
+
+        #auth-bootstrap {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            overflow: hidden;
+            opacity: .01;
+            pointer-events: none
+        }
+
+        #auth-retry {
+            display: none;
+            background: #3f3e3e;
+            color: #fff;
+            padding: 12px 18px;
+            border-radius: 9px
+        }
+
+        #auth-retry.visible {
+            display: block
+        }
+
+    /* ===== SCROLL LATERAL AMARILLO ===== */
+
+#scroll-lateral{
+    position:fixed;
+    top:60px;
+    right:4px;
+    bottom:12px;
+    width:18px;
+    background:rgba(63,62,62,0.12);
+    border-radius:12px;
+    z-index:50;
+    touch-action:none;
+}
+
+#scroll-lateral-thumb{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:80px;
+    background:#FFDE21;
+    border-radius:12px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.20);
+    cursor:grab;
+}
+
+#scroll-lateral-thumb:active{
+    cursor:grabbing;
+}
+        /* ===== FLECHAS DE DESPLAZAMIENTO ===== */
+#scroll-lateral-thumb{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:space-between;
+    padding:8px 0;
+}
+
+.scroll-arrow-up,
+.scroll-arrow-down{
+    font-size:12px;
+    font-weight:700;
+    color:#3f3e3e;
+    line-height:1;
+    pointer-events:none;
+    user-select:none;
+}
+
+/* ===== AJUSTE FINAL DE HOJAS ===== */
+
+.section-page .obj-card:last-child {
+    margin-bottom: 12px;
+}
+
+.home-article {
+    padding-bottom: 20px;
+}
+</style>
+</head>
+
+<body>
+    <div id="auth-loading" role="status" aria-live="polite">
+        <div class="qlik-spinner"></div><span id="auth-message">Comprobando sesión de Qlik...</span>
+        <div id="auth-bootstrap"></div><button type="button" id="auth-retry">Reintentar autenticación</button>
+    </div>
+    <div id="app">
+        <div class="drawer-scrim" id="drawerScrim"></div>
+        <aside class="drawer" id="drawer"><button class="drawer-close icon-btn" id="drawerClose"
+                aria-label="Cerrar menú">✕</button>
+            <div id="userWelcome" class="user-welcome"><span class="saludo">Bienvenido</span><span
+                    class="nombre"></span></div>
+            <nav><button data-goto="home">Intro</button><button data-goto="Hoja1">Venta+Cartera
+                    </button><button data-goto="Hoja2">ABC Proveedores
+                    </button><button data-goto="Hoja3">Ctool
+                    </button><button data-goto="Hoja4">RRHH</button></nav>
+            <div class="drawer-foot">Avoris · Data Governance</div>
+        </aside>
+        <div class="filter-scrim" id="filterScrim"></div>
+        <aside class="filter-drawer" id="filterDrawer">
+            <div class="filter-drawer-head">
+                <h3>Filtros</h3><button class="icon-btn" id="filterClose" aria-label="Cerrar filtros">✕</button>
+            </div>
+            <div class="filter-mount-wrap" id="filterMountWrap"></div>
+            <div class="clear-filters-mount" id="clearFiltersMount"></div>
+        </aside>
+        <section class="page active" id="page-home">
+            <header class="app-header">
+                <div class="header-side"><button class="icon-btn" data-open-drawer aria-label="Menú"><svg
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 6h16M4 12h16M4 18h16" />
+                        </svg></button></div><img class="header-logo"
+                    src="https://dagoavoris.github.io/DAGO/img/logo.svg" alt="Avoris" />
+                <div class="header-side"><button class="icon-btn" data-goto="Hoja1" aria-label="Siguiente"><svg
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 6l6 6-6 6" />
+                        </svg></button></div>
+            </header>
+            <div class="hero"><video autoplay muted loop playsinline>
+                    <source src="https://d1pnk0oci680mj.cloudfront.net/uploads/video_avoris_a695b53c38.mp4"
+                        type="video/mp4">
+                </video>
+                <div class="hero-content">
+                    <p class="hero-kicker">Informes Qlik</p>
+                    <h1 class="hero-title serif">Versión Movil</h1>
+                </div>
+            </div>
+            <article class="home-article"><img class="home-feature-img"
+                    src="https://dagoavoris.github.io/DAGO/img/new_datagovernance.png" alt="" />
+                <div class="byline"><span class="dot"></span><span>Desarrollado por: &nbsp;ruben.afonso@avoristravel.com
+                        &nbsp; ma.garciagil@avoristravel.com</span></div>
+                <hr class="hr-thin" />
+                <h2 class="serif">La información clave, al instante y centralizada</h2>
+                <p>Esta aplicación nace como una solución a las necesidades profesionales de disponer de datos de forma
+                    dinámica y centralizada. Está diseñada bajo los principios de Data Governance, unificando el
+                    seguimiento de los indicadores más relevantes y contribuyendo a una toma de decisiones más ágil y
+                    eficiente.</p>
+            </article>
+        </section><!-- PAGE Hoja1 -->
+        <section class="page" id="page-Hoja1">
+            <header class="app-header">
+                <div class="header-side"><button class="icon-btn" data-open-drawer aria-label="Menú"><svg
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 6h16M4 12h16M4 18h16" />
+                        </svg></button></div><img class="header-logo"
+                    src="https://dagoavoris.github.io/DAGO/img/logo.svg" alt="Avoris" />
+                <div class="header-side"><button class="icon-btn" data-goto="home" aria-label="Anterior"><svg
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M15 6l-6 6 6 6" />
+                        </svg></button><button class="icon-btn" data-goto="Hoja2" aria-label="Siguiente"><svg
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 6l6 6-6 6" />
+                        </svg></button><button class="icon-btn" data-open-filter aria-label="Filtros"><svg
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 6h16M7 12h10M10 18h4" />
+                        </svg></button></div>
+            </header>
+            <div class="section-page" id="Hoja1-body">
+                <div class="update-date" data-ui="analytics/chart" data-app-id="f748f9a1-a57d-478f-855f-26330f1f2123"
+                    data-object-id="QqBSeX"></div>
+                <div class="tab-title">
+                    <h2>Venta + Cartera</h2>
+                </div>
+                <div class="tab-title">
+                    <p class="eyebrow serif">KPI</p>
+                </div>
+                <div class="obj-card full-tall plain">
+                    <div class="obj-mount" data-ui="classic/chart" data-app-id="f748f9a1-a57d-478f-855f-26330f1f2123"
+                        data-object-id="PxMxDY"></div>
+                </div>
+                <div class="tab-title">
+                    <p class="eyebrow serif">Vs PPTO</p>
+                </div>
+                <div class="obj-card full-tall plain">
+                    <div class="obj-mount" data-ui="classic/chart" data-app-id="f748f9a1-a57d-478f-855f-26330f1f2123"
+                        data-object-id="EMjpfL"></div>
+                </div>
+                <div class="tab-title">
+                    <p class="eyebrow serif">Generación Negocio</p>
+                </div>
+                <div class="obj-card full-tall plain">
+                    <div class="obj-mount" data-ui="analytics/chart" data-app-id="f748f9a1-a57d-478f-855f-26330f1f2123"
+                        data-object-id="Kphjre"></div>
+                </div>
+            </div>
+        </section><!-- PAGE Hoja2 -->
+        <section class="page" id="page-Hoja2">
+            <header class="app-header">
+                <div class="header-side"><button class="icon-btn" data-open-drawer aria-label="Menú"><svg
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 6h16M4 12h16M4 18h16" />
+                        </svg></button></div><img class="header-logo"
+                    src="https://dagoavoris.github.io/DAGO/img/logo.svg" alt="Avoris" />
+                <div class="header-side"><button class="icon-btn" data-goto="Hoja1" aria-label="Anterior"><svg
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M15 6l-6 6 6 6" />
+                        </svg></button><button class="icon-btn" data-goto="Hoja3" aria-label="Siguiente"><svg
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 6l6 6-6 6" />
+                        </svg></button><button class="icon-btn" data-open-filter aria-label="Filtros"><svg
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 6h16M7 12h10M10 18h4" />
+                        </svg></button></div>
+            </header>
+            <div class="section-page" id="Hoja2-body">
+                <div class="update-date" data-ui="analytics/chart" data-app-id="45cc875c-2eea-444d-b1e0-6344678f71d6"
+                    data-object-id="AcPeFb"></div>
+                <div class="tab-title">
+                    <h2>ABC Proveedores</h2>
+                </div>
+                <div class="tab-title">
+                    <p class="eyebrow serif">Semana Vencida</p>
+                </div>
+                <div class="obj-card full-tall plain">
+                    <div class="obj-mount" data-ui="classic/chart" data-app-id="45cc875c-2eea-444d-b1e0-6344678f71d6"
+                        data-object-id="PLxEEGD"></div>
+                </div>
+                <div class="tab-title">
+                    <p class="eyebrow serif">Mes Vencido</p>
+                </div>
+                <div class="obj-card full-tall plain">
+                    <div class="obj-mount" data-ui="analytics/chart" data-app-id="45cc875c-2eea-444d-b1e0-6344678f71d6"
+                        data-object-id="qWKjTGK"></div>
+                </div>
+            </div>
+        </section><!-- PAGE Hoja3 -->
+        <section class="page" id="page-Hoja3">
+            <header class="app-header">
+                <div class="header-side"><button class="icon-btn" data-open-drawer aria-label="Menú"><svg
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 6h16M4 12h16M4 18h16" />
+                        </svg></button></div><img class="header-logo"
+                    src="https://dagoavoris.github.io/DAGO/img/logo.svg" alt="Avoris" />
+                <div class="header-side"><button class="icon-btn" data-goto="Hoja2" aria-label="Anterior"><svg
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M15 6l-6 6 6 6" />
+                        </svg></button><button class="icon-btn" data-goto="Hoja4" aria-label="Siguiente"><svg
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 6l6 6-6 6" />
+                        </svg></button><button class="icon-btn" data-open-filter aria-label="Filtros"><svg
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 6h16M7 12h10M10 18h4" />
+                        </svg></button></div>
+            </header>
+            <div class="section-page" id="Hoja3-body">
+                <div class="update-date" data-ui="analytics/chart" data-app-id="20c49edc-8fed-4cc5-b73c-e40db9f6e30c"
+                    data-object-id="MNRtLjF"></div>
+                <div class="tab-title">
+                    <h2>Ctool</h2>
+                </div>
+                <div class="tab-title">
+                    <p class="eyebrow serif">CONVERSION POR MESES</p>
+                </div>
+                <div class="obj-card full-tall plain">
+                    <div class="obj-mount" data-ui="analytics/chart" data-app-id="20c49edc-8fed-4cc5-b73c-e40db9f6e30c"
+                        data-object-id="jEEgQKK"></div>
+                </div>
+                <div class="tab-title">
+                    <p class="eyebrow serif">CONVERSION POR MAESTRO CECO</p>
+                </div>
+                <div class="obj-card full-tall plain">
+                    <div class="obj-mount" data-ui="analytics/chart" data-app-id="20c49edc-8fed-4cc5-b73c-e40db9f6e30c"
+                        data-object-id="jQJudqm"></div>
+                </div>
+            </div>
+        </section><!-- PAGE Hoja4 -->
+        <section class="page" id="page-Hoja4">
+            <header class="app-header">
+                <div class="header-side"><button class="icon-btn" data-open-drawer aria-label="Menú"><svg
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 6h16M4 12h16M4 18h16" />
+                        </svg></button></div><img class="header-logo"
+                    src="https://dagoavoris.github.io/DAGO/img/logo.svg" alt="Avoris" />
+                <div class="header-side"><button class="icon-btn" data-goto="Hoja3" aria-label="Anterior"><svg
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M15 6l-6 6 6 6" />
+                        </svg></button><button class="icon-btn" data-open-filter aria-label="Filtros"><svg
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 6h16M7 12h10M10 18h4" />
+                        </svg></button></div>
+            </header>
+            <div class="section-page" id="Hoja4-body">
+                <div class="update-date" data-ui="analytics/chart" data-app-id="1088df3b-29d7-48ec-97ba-1cdbe659d5e6"
+                    data-object-id="aTGtV"></div>
+                <div class="tab-title">
+                    <h2>RRHH</h2>
+                </div>
+                <div class="tab-title">
+                    <p class="eyebrow serif">Geolocalización (tabla)</p>
+                </div>
+                <div class="obj-card full-tall plain">
+                    <div class="obj-mount" data-ui="analytics/chart" data-app-id="1088df3b-29d7-48ec-97ba-1cdbe659d5e6"
+                        data-object-id="NPmNnC"></div>
+                </div>
+                <div class="tab-title">
+                    <p class="eyebrow serif">Geolocalización (mapa)</p>
+                </div>
+                <div class="obj-card full-tall plain">
+                    <div class="obj-mount" data-ui="classic/chart" data-app-id="1088df3b-29d7-48ec-97ba-1cdbe659d5e6"
+                        data-object-id="qUSpfg"></div>
+                </div>
+                <div class="tab-title">
+                    <p class="eyebrow serif">Listado empleados</p>
+                </div>
+                <div class="obj-card full-tall plain">
+                    <div class="obj-mount" data-ui="analytics/chart" data-app-id="1088df3b-29d7-48ec-97ba-1cdbe659d5e6"
+                        data-object-id="WLZPnA"></div>
+                </div>
+            </div>
+        </section>
+        <script>
+            (function () {
+                'use strict';
+                const HOST = 'https://avoristravel.eu.qlikcloud.com';
+                const APP_POR_HOJA = {"Hoja1": "f748f9a1-a57d-478f-855f-26330f1f2123", "Hoja2": "45cc875c-2eea-444d-b1e0-6344678f71d6", "Hoja3": "20c49edc-8fed-4cc5-b73c-e40db9f6e30c", "Hoja4": "1088df3b-29d7-48ec-97ba-1cdbe659d5e6"};
+                const FILTERS = {"Hoja1": {"app": "f748f9a1-a57d-478f-855f-26330f1f2123", "panel": "qEXjSQ", "clear": "AktNMR"}, "Hoja2": {"app": "45cc875c-2eea-444d-b1e0-6344678f71d6", "panel": "pgjZcWq", "clear": "zYqVew"}, "Hoja3": {"app": "20c49edc-8fed-4cc5-b73c-e40db9f6e30c", "panel": "FfscDt", "clear": "gPCaam"}, "Hoja4": {"app": "1088df3b-29d7-48ec-97ba-1cdbe659d5e6", "panel": "jZSwYff", "clear": "PcPPcZ"}}};
+                const TABS = ['home', ...Object.keys(APP_POR_HOJA)];
+                const HOJAS_ORDEN = TABS.slice(1);
+                let accesibles = null, currentFilterTab = null, queue = [], activeCount = 0;
+                const loadedMounts = new WeakSet(), pendingMounts = new Set();
+                const CONCURRENCY = 4;
+                window.AUTH_OK = false; window.HOJAS_ACCESIBLES = []; window.precargaIniciada = false;
+                const $ = id => document.getElementById(id);
+                const sleep = ms => new Promise(r => setTimeout(r, ms));
+                function getQlikToken() {
+                    try {
+                        for (let i = 0; i < sessionStorage.length; i++) {
+                            const key = sessionStorage.key(i);
+                            if (key && key.toLowerCase().includes('qlik') && key.toLowerCase().includes('access-token')) {
+                                const value = sessionStorage.getItem(key);
+                                if (value) {
+                                    if (value.startsWith('eyJ')) return value;
+                                    try {const obj = JSON.parse(value); if (typeof obj === 'string') return obj; if (obj.access_token) return obj.access_token; if (obj.accessToken) return obj.accessToken;} catch (_) {/* no JSON */}
+                                    return value;
+                                }
+                            }
+                        }
+                    } catch (e) {console.error('No se puede consultar sessionStorage:', e);}
+                    return null;
+                }
+                function esAccesible(id) {return window.AUTH_OK && (id === 'home' || (accesibles !== null && accesibles.includes(id)));}
+                function cerrarDrawer() {$('drawer').classList.remove('open'); $('drawerScrim').classList.remove('open');}
+                function cerrarFiltros() {$('filterDrawer').classList.remove('open'); $('filterScrim').classList.remove('open');}
+                function goto(tab) {
+                    if (!esAccesible(tab)) return;
+                    TABS.forEach(t => {$('page-' + t).classList.toggle('active', t === tab);});
+                    document.querySelectorAll('.drawer nav button[data-goto]').forEach(b => b.classList.toggle('active', b.dataset.goto === tab));
+                    cerrarDrawer(); cerrarFiltros(); window.scrollTo(0, 0);
+                    if (tab !== 'home') encolarHoja(tab, true);
+                }
+                window.goto = goto;
+                function createEmbed(appId, objectId, ui = 'analytics/chart') {
+                    const el = document.createElement('qlik-embed'); el.setAttribute('ui', ui); el.setAttribute('app-id', appId); el.setAttribute('object-id', objectId); return el;
+                }
+                function abrirFiltros() {
+                    if (!window.AUTH_OK) return;
+                    const tab = TABS.find(t => $('page-' + t).classList.contains('active'));
+                    const cfg = FILTERS[tab]; if (!cfg || !esAccesible(tab)) return;
+                    if (currentFilterTab !== tab) {$('filterMountWrap').replaceChildren(createEmbed(cfg.app, cfg.panel)); $('clearFiltersMount').replaceChildren(createEmbed(cfg.app, cfg.clear)); currentFilterTab = tab;}
+                    $('filterDrawer').classList.add('open'); $('filterScrim').classList.add('open');
+                }
+                function mountsOfHoja(tab) {return Array.from($('page-' + tab)?.querySelectorAll('[data-app-id]') || []);}
+                function crearEmbed(mount) {
+                    if (loadedMounts.has(mount)) return null;
+                    const loader = document.createElement('div'); loader.className = 'qlik-loading'; loader.innerHTML = '<div class="qlik-spinner"></div><span>Actualizando datos...</span>';
+                    mount.appendChild(loader);
+                    const embed = createEmbed(mount.dataset.appId, mount.dataset.objectId, mount.dataset.ui);
+                    mount.appendChild(embed); loadedMounts.add(mount);
+                    const hide = () => {loader.classList.add('hidden'); setTimeout(() => loader.remove(), 300);};
+                    embed.addEventListener('load', hide, {once: true}); setTimeout(hide, 5000);
+                    return embed;
+                }
+                function procesarCola() {
+                    if (!window.AUTH_OK) return;
+                    while (activeCount < CONCURRENCY && queue.length) {
+                        const mount = queue.shift(); pendingMounts.delete(mount);
+                        if (loadedMounts.has(mount)) continue;
+                        activeCount++; const embed = crearEmbed(mount);
+                        if (!embed) {activeCount--; continue;}
+                        let done = false;
+                        const finish = () => {if (done) return; done = true; activeCount--; procesarCola();};
+                        embed.addEventListener('load', finish, {once: true}); setTimeout(finish, 2500);
+                    }
+                }
+                function encolarHoja(tab, priority) {
+                    if (!esAccesible(tab)) return;
+                    const mounts = mountsOfHoja(tab).filter(m => !loadedMounts.has(m));
+                    queue = queue.filter(m => !mounts.includes(m));
+                    mounts.forEach(m => pendingMounts.add(m));
+                    queue = priority ? [...mounts, ...queue] : [...queue, ...mounts]; procesarCola();
+                }
+                function iniciarPrecargaPermitida(actual) {
+                    if (!window.AUTH_OK || window.precargaIniciada) return;
+                    window.precargaIniciada = true;
+                    window.HOJAS_ACCESIBLES.forEach(h => {if (h !== actual) encolarHoja(h, false);});
+                }
+                window.iniciarPrecargaPermitida = iniciarPrecargaPermitida;
+                function siguienteAccesible(desde, dir) {
+                    for (let i = TABS.indexOf(desde) + dir; i >= 0 && i < TABS.length; i += dir) {if (esAccesible(TABS[i])) return TABS[i];}
+                    return null;
+                }
+                function actualizarFlechas() {
+                    TABS.forEach(id => {
+                        const root = $('page-' + id);
+                        [['Anterior', -1], ['Siguiente', 1]].forEach(([label, dir]) => {
+                            const btn = root.querySelector('.icon-btn[aria-label="' + label + '"]'); if (!btn) return;
+                            const destino = siguienteAccesible(id, dir); btn.style.display = destino ? '' : 'none'; if (destino) btn.dataset.goto = destino;
+                        });
+                    });
+                }
+                async function apiGet(path, token) {return fetch(HOST + path, {headers: {Accept: 'application/json', Authorization: 'Bearer ' + token}});}
+                async function validarUsuario(token) {
+                    const r = await apiGet('/api/v1/users/me', token);
+                    if (!r.ok) throw new Error('Qlik ha rechazado la sesión (' + r.status + ').');
+                    return r.json();
+                }
+                async function filtrarAccesoPorApp(token) {
+                    const resultados = await Promise.all(Object.entries(APP_POR_HOJA).map(async ([hojaId, appId]) => {
+                        try {const r = await apiGet('/api/v1/apps/' + encodeURIComponent(appId), token); return {hojaId, ok: r.ok};}
+                        catch (e) {console.error('Error comprobando ' + hojaId, e); return {hojaId, ok: false};}
+                    }));
+                    accesibles = resultados.filter(r => r.ok).map(r => r.hojaId);
+                    window.HOJAS_ACCESIBLES = accesibles.slice();
+                    resultados.forEach(({hojaId, ok}) => {document.querySelectorAll('.drawer nav button[data-goto="' + hojaId + '"]').forEach(btn => btn.style.display = ok ? '' : 'none');});
+                }
+                async function esperarToken(ms) {
+                    const start = Date.now(); let token = getQlikToken();
+                    while (!token && Date.now() - start < ms) {await sleep(250); token = getQlikToken();}
+                    return token;
+                }
+                function mostrarError(msg) {
+                    $('auth-message').textContent = msg;
+                    $('auth-retry').classList.add('visible');
+                }
+                async function iniciar() {
+                    window.AUTH_OK = false;
+                    $('app').style.display = 'none'; $('auth-loading').classList.remove('hidden'); $('auth-retry').classList.remove('visible');
+                    $('auth-message').textContent = 'Comprobando sesión de Qlik...';
+                    try {
+                        await Promise.race([customElements.whenDefined('qlik-embed'), sleep(15000).then(() => {throw Error('No se ha cargado la biblioteca Qlik Embed.');})]);
+                        let token = getQlikToken(), usuario;
+                        if (token) {
+                            try {usuario = await validarUsuario(token);} catch (e) {console.warn('Token existente no válido:', e); token = null;}
+                        }
+                        if (!token) {
+                            $('auth-message').textContent = 'Iniciando sesión en Qlik...';
+                            // Este embed activa data-auto-redirect=true sin precargar las ocho hojas.
+                            // El login no depende de que la hoja sea visible, pero sí de que Qlik inicie el flujo OAuth.
+                            $('auth-bootstrap').replaceChildren(createEmbed(APP_POR_HOJA.Hoja1, 'QqBSeX'));
+                            token = await esperarToken(30000);
+                            if (!token) throw Error('No se recibió el token OAuth. Comprueba el callback y la configuración de Qlik.');
+                            usuario = await validarUsuario(token);
+                        }
+                        $('auth-message').textContent = 'Comprobando permisos...';
+                        await filtrarAccesoPorApp(token);
+                        $('userWelcome').querySelector('.nombre').textContent = usuario.name || usuario.email || usuario.subject || 'Usuario';
+                        window.AUTH_OK = true;
+                        actualizarFlechas(); goto('home');
+                        $('app').style.display = 'block'; $('auth-loading').classList.add('hidden');
+                        $('auth-bootstrap').replaceChildren();
+                        iniciarPrecargaPermitida(null);
+                    } catch (e) {console.error('Autenticación Qlik:', e); mostrarError('No se ha podido iniciar sesión en Qlik. ' + e.message);}
+                }
+                document.querySelectorAll('[data-goto]').forEach(btn => btn.addEventListener('click', e => {e.preventDefault(); goto(btn.dataset.goto);}));
+                document.querySelectorAll('[data-open-drawer]').forEach(btn => btn.addEventListener('click', () => {if (window.AUTH_OK) {$('drawer').classList.add('open'); $('drawerScrim').classList.add('open');} }));
+                $('drawerClose').addEventListener('click', cerrarDrawer); $('drawerScrim').addEventListener('click', cerrarDrawer);
+                document.querySelectorAll('[data-open-filter]').forEach(btn => btn.addEventListener('click', abrirFiltros));
+                $('filterClose').addEventListener('click', cerrarFiltros); $('filterScrim').addEventListener('click', cerrarFiltros);
+                $('auth-retry').addEventListener('click', iniciar);
+                window.addEventListener('load', iniciar, {once: true});
+            })();
+         </script>
+ </div>
+
+ <!-- ===== BARRA LATERAL AMARILLA ===== -->
+
+ <div id="scroll-lateral">
+    <div id="scroll-lateral-thumb">
+        <span class="scroll-arrow-up">▲</span>
+        <span class="scroll-arrow-down">▼</span>
+    </div>
+</div>
+<!-- ===== CONTROL SCROLL LATERAL ===== -->
+
+<script>
+(function(){
+
+    const barra = document.getElementById("scroll-lateral");
+    const thumb = document.getElementById("scroll-lateral-thumb");
+
+    let arrastrando = false;
+
+    function actualizarScroll(){
+
+        const alturaPagina = document.documentElement.scrollHeight;
+        const alturaVentana = window.innerHeight;
+
+        const maxScroll = alturaPagina - alturaVentana;
+
+        if(maxScroll <= 0){
+            barra.style.display = "none";
+            return;
+        }
+
+        barra.style.display = "block";
+
+        const alturaBarra = barra.clientHeight;
+
+        const alturaThumb = Math.min(
+            alturaBarra,
+            Math.max(60, alturaBarra * alturaVentana / alturaPagina)
+        );
+
+        thumb.style.height = alturaThumb + "px";
+
+        const recorrido = alturaBarra - alturaThumb;
+
+        const posicion = maxScroll > 0
+            ? window.scrollY / maxScroll * recorrido
+            : 0;
+
+        thumb.style.top = posicion + "px";
+
+    }
+
+    function moverScroll(e){
+
+        const rect = barra.getBoundingClientRect();
+
+        const alturaThumb = thumb.offsetHeight;
+
+        const recorrido = rect.height - alturaThumb;
+
+        if(recorrido <= 0) return;
+
+        const posicion = Math.max(
+            0,
+            Math.min(
+                e.clientY - rect.top - alturaThumb / 2,
+                recorrido
+            )
+        );
+
+        const maxScroll =
+            document.documentElement.scrollHeight - window.innerHeight;
+
+        window.scrollTo(
+            0,
+            posicion / recorrido * maxScroll
+        );
+
+    }
+
+    barra.addEventListener("pointerdown",function(e){
+
+        arrastrando = true;
+
+        barra.setPointerCapture(e.pointerId);
+
+        moverScroll(e);
+
+    });
+
+    barra.addEventListener("pointermove",function(e){
+
+        if(arrastrando){
+            moverScroll(e);
+        }
+
+    });
+
+    barra.addEventListener("pointerup",function(){
+        arrastrando = false;
+    });
+
+    barra.addEventListener("pointercancel",function(){
+        arrastrando = false;
+    });
+
+    window.addEventListener("scroll",actualizarScroll);
+
+    window.addEventListener("resize",actualizarScroll);
+
+    const observer = new ResizeObserver(actualizarScroll);
+
+    observer.observe(document.body);
+
+    actualizarScroll();
+
+})();
+</script>
+</body>
+</html>
